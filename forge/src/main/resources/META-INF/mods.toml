@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[61,)"
+license="MIT"
+
+[[mods]]
+modId="aligner"
+version="${version}"
+displayName="Aligner"
+logoFile="aligner.png"
+authors="artDev"
+displayURL="https://github.com/artdeell/Aligner"
+displayTest="IGNORE_ALL_VERSION"
+description='''Aligns misaligned vertex format attributes.'''
+
+[[dependencies.aligner]]
+modId="forge"
+mandatory=true
+versionRange="[61,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.aligner]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.21.11]"
+ordering="NONE"
+side="BOTH"

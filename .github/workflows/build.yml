@@ -9,6 +9,11 @@ on: [pull_request, push]
 jobs:
   build:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        # the fabric build also produces the Quilt jar
+        loader: [fabric, forge, neoforge]
     steps:
       - name: checkout repository
         uses: actions/checkout@v4
@@ -22,9 +27,11 @@ jobs:
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
       - name: build
-        run: ./gradlew build
+        run: ./gradlew -p ${{ matrix.loader }} build
       - name: capture build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: Artifacts
-          path: build/libs/
+          name: Artifacts-${{ matrix.loader }}
+          path: |
+            ${{ matrix.loader }}/build/libs/
+            ${{ matrix.loader == 'fabric' && 'quilt/build/libs/' || '' }}

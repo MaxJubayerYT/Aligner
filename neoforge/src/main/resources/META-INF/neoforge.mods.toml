@@ -1,0 +1,27 @@
+license="MIT"
+
+[[mods]]
+modId="aligner"
+version="${version}"
+displayName="Aligner"
+logoFile="aligner.png"
+authors="artDev"
+displayURL="https://github.com/artdeell/Aligner"
+description='''Aligns misaligned vertex format attributes.'''
+
+[[mixins]]
+config="aligner.mixins.json"
+
+[[dependencies.aligner]]
+modId="neoforge"
+type="required"
+versionRange="[21.11,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.aligner]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.11]"
+ordering="NONE"
+side="BOTH"

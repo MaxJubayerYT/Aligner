@@ -3,20 +3,20 @@
 	"id": "aligner",
 	"version": "${version}",
 	"name": "Aligner",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "Aligns misaligned vertex format attributes.",
 	"authors": [
-		"Me!"
+		"artDev"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://github.com/artdeell/Aligner",
+		"sources": "https://github.com/artdeell/Aligner"
 	},
 	"license": "MIT",
 	"icon": "assets/aligner/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"git.artdeell.Aligner"
+			"git.artdeell.AlignerFabric"
 		]
 	},
 	"mixins": [

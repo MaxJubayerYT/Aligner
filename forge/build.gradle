@@ -1,0 +1,72 @@
+plugins {
+	id 'java'
+	id 'net.minecraftforge.gradle' version '[7.0.23,8.0)'
+}
+
+def mod = new Properties()
+file('../common/mod.properties').withInputStream { mod.load(it) }
+
+version = mod.mod_version
+group = mod.maven_group
+
+base {
+	archivesName = "${mod.archives_base_name}-forge"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets.main {
+	java.srcDir '../common/src/main/java'
+	resources.srcDir '../common/src/main/resources'
+}
+
+minecraft {
+	mappings channel: 'official', version: project.minecraft_version
+
+	runs {
+		configureEach {
+			workingDir.convention layout.projectDirectory.dir('run')
+			args '--mixin.config=aligner.mixins.json'
+		}
+		register('client')
+		register('server') {
+			args '--nogui'
+		}
+	}
+}
+
+repositories {
+	minecraft.mavenizer(it)
+	maven fg.forgeMaven
+	maven fg.minecraftLibsMaven
+	mavenCentral()
+}
+
+dependencies {
+	implementation minecraft.dependency("net.minecraftforge:forge:${project.minecraft_version}-${project.forge_version}")
+	annotationProcessor 'org.spongepowered:mixin:0.8.7:processor'
+}
+
+processResources {
+	def props = [version: project.version]
+	inputs.properties props
+	filesMatching('META-INF/mods.toml') {
+		expand props
+	}
+	from('../common/src/main/resources/assets/aligner/icon.png') {
+		rename { 'aligner.png' }
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+}
+
+tasks.named('jar', Jar) {
+	manifest {
+		attributes['MixinConfigs'] = 'aligner.mixins.json'
+	}
+	from('../LICENSE') {
+		rename { "${it}_aligner" }
+	}
+}
