@@ -80,27 +80,3 @@ publishing {
 		// retrieving dependencies.
 	}
 }
-
-// Quilt runs on the same intermediary mappings as Fabric, so its jar is the
-// remapped Fabric jar (refmap included) with Quilt metadata swapped in.
-def quiltJar = tasks.register('quiltJar', Jar) {
-	def props = [version: project.version]
-	inputs.properties props
-
-	archiveFileName = "${mod.archives_base_name}-quilt-${mod.mod_version}.jar"
-	destinationDirectory = file('../quilt/build/libs')
-	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-
-	from(zipTree(tasks.named('remapJar').flatMap { it.archiveFile })) {
-		exclude 'fabric.mod.json', 'git/artdeell/AlignerFabric.class'
-	}
-	from('../quilt/src/main/resources') {
-		filesMatching('quilt.mod.json') {
-			expand props
-		}
-	}
-}
-
-tasks.named('assemble') {
-	dependsOn quiltJar
-}

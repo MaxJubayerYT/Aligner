@@ -12,8 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # the fabric build also produces the Quilt jar
-        loader: [fabric, forge, neoforge]
+        loader: [fabric, quilt, forge, neoforge]
     steps:
       - name: checkout repository
         uses: actions/checkout@v4
@@ -32,6 +31,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Artifacts-${{ matrix.loader }}
-          path: |
-            ${{ matrix.loader }}/build/libs/
-            ${{ matrix.loader == 'fabric' && 'quilt/build/libs/' || '' }}
+          path: ${{ matrix.loader }}/build/libs/
